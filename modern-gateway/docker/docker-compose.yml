@@ -1,0 +1,10 @@
+services:
+  modern-db:
+    image: postgres:14
+    container_name: modern-gateway-db
+    environment:
+      POSTGRES_DB: modern_orders
+      POSTGRES_USER: modern
+      POSTGRES_PASSWORD: modern
+    ports:
+      - "5434:5432"

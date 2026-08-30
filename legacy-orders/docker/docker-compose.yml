@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  legacy-db:
+    image: postgres:14
+    container_name: legacy-orders-db
+    environment:
+      POSTGRES_DB: legacy_orders
+      POSTGRES_USER: legacy
+      POSTGRES_PASSWORD: legacy
+    ports:
+      - "5433:5432"

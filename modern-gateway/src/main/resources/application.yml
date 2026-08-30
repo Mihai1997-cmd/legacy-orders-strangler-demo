@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/modern_orders
+    username: modern
+    password: modern
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+legacy:
+  service:
+    baseUrl: http://localhost:8081
+
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      legacyService:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 3
+  retry:
+    instances:
+      legacyService:
+        max-attempts: 3
+        wait-duration: 500ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+  timelimiter:
+    instances:
+      legacyService:
+        timeout-duration: 3s
+
+migration:
+  migrated-customer-ids:
+    - "1"
+    - "7"
+    - "42"

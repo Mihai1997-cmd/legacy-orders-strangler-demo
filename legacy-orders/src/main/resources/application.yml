@@ -1,0 +1,11 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/legacy_orders
+    username: legacy
+    password: legacy
+  sql:
+    init:
+      mode: always
